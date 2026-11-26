@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Register – GREEVO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header id="site-header"></header>
+
+  <main class="flex-grow-1 py-5 section-cream">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="greevo-card overflow-hidden">
+            <div class="row g-0">
+              <!-- Left Visual / Brand Column -->
+              <div class="col-md-5 p-4 p-lg-5 text-white d-flex flex-column justify-content-between" style="background: linear-gradient(155deg, #123D2B, #236B45);">
+                <div>
+                  <span class="badge bg-light text-dark rounded-pill px-3 py-2 mb-3">Frontend Demo Auth</span>
+                  <h1 class="h2 text-white mb-3">Welcome to GREEVO</h1>
+                  <p class="small text-white-50">Sign in or create a demo profile to save your eco preferences, view your shopping dashboard, and persist your wishlist locally.</p>
+                  <ul class="list-unstyled small d-flex flex-column gap-2 mt-4 text-white-50">
+                    <li><i class="bi bi-check2-circle me-2 text-light"></i>Persist Wishlist &amp; Cart locally</li>
+                    <li><i class="bi bi-check2-circle me-2 text-light"></i>Personalize Eco Budget &amp; Categories</li>
+                    <li><i class="bi bi-check2-circle me-2 text-light"></i>View Sample Orders &amp; Impact</li>
+                  </ul>
+                </div>
+                <div class="p-3 rounded-3 bg-white bg-opacity-10 small">
+                  <i class="bi bi-shield-check me-1 text-warning"></i>
+                  <strong>Notice:</strong> This login &amp; registration interface is a frontend demonstration only. No real server authentication or password storage occurs.
+                </div>
+              </div>
+
+              <!-- Right Auth Forms -->
+              <div class="col-md-7 p-4 p-lg-5">
+                <div class="d-flex gap-2 mb-4" role="tablist">
+                  <button type="button" class="btn btn-greevo flex-grow-1" id="showLoginTabBtn">Login</button>
+                  <button type="button" class="btn btn-greevo-outline flex-grow-1" id="showRegisterTabBtn">Register</button>
+                </div>
+
+                <!-- Alert Area -->
+                <div id="authFeedbackBox" class="d-none mb-3"></div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm" novalidate>
+                  <h2 class="h4 fw-bold mb-3">Sign In to Your Account</h2>
+                  <div class="mb-3">
+                    <label for="loginEmail" class="form-label small fw-bold">Email Address</label>
+                    <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="loginPassword" class="form-label small fw-bold">Password</label>
+                    <div class="input-group">
+                      <input type="password" class="form-control" id="loginPassword" placeholder="Minimum 6 characters" minlength="6" required>
+                      <button class="btn btn-outline-secondary" type="button" data-toggle-pwd="loginPassword" aria-label="Show or hide password">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                      <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="rememberDemoCheck" checked>
+                      <label class="form-check-label small" for="rememberDemoCheck">Keep demo session</label>
+                    </div>
+                    <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" data-bs-toggle="modal" data-bs-target="#forgotPwdModal">
+                      Forgot Password?
+                    </button>
+                  </div>
+
+                  <button type="submit" class="btn btn-greevo w-100 py-2">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>Login (Demo)
+                  </button>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="registerForm" class="d-none" novalidate>
+                  <h2 class="h4 fw-bold mb-3">Create a Demo Account</h2>
+                  <div class="mb-3">
+                    <label for="regName" class="form-label small fw-bold">Full Name</label>
+                    <input type="text" class="form-control" id="regName" placeholder="e.g. Ananya Verma" minlength="2" required>
+                    <div class="invalid-feedback">Please enter your full name (at least 2 characters).</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="regEmail" class="form-label small fw-bold">Email Address</label>
+                    <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="regPassword" class="form-label small fw-bold">Password</label>
+                    <div class="input-group">
+                      <input type="password" class="form-control" id="regPassword" placeholder="Minimum 6 characters" minlength="6" required>
+                      <button class="btn btn-outline-secondary" type="button" data-toggle-pwd="regPassword" aria-label="Show or hide password">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                      <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="regConfirmPassword" class="form-label small fw-bold">Confirm Password</label>
+                    <div class="input-group">
+                      <input type="password" class="form-control" id="regConfirmPassword" placeholder="Re-enter password" required>
+                      <button class="btn btn-outline-secondary" type="button" data-toggle-pwd="regConfirmPassword" aria-label="Show or hide confirm password">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                      <div class="invalid-feedback" id="regConfirmFeedback">Passwords must match.</div>
+                    </div>
+                  </div>
+
+                  <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" id="regTermsCheck" required>
+                    <label class="form-check-label small" for="regTermsCheck">I understand this is a frontend demo with localStorage simulation.</label>
+                    <div class="invalid-feedback">Please confirm to continue.</div>
+                  </div>
+
+                  <button type="submit" class="btn btn-greevo w-100 py-2">
+                    <i class="bi bi-person-plus me-1"></i>Register (Demo)
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal fade" id="forgotPwdModal" tabindex="-1" aria-labelledby="forgotPwdModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="forgotPwdModalLabel">Reset Password (Demo)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="forgotPwdForm" novalidate>
+          <div class="modal-body">
+            <p class="small text-muted-greevo">Enter your email address to simulate a password reset instruction.</p>
+            <input type="email" id="forgotEmailInput" class="form-control" placeholder="you@example.com" required>
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-greevo btn-sm">Send Demo Reset Link</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const loginForm = document.getElementById("loginForm");
+      const registerForm = document.getElementById("registerForm");
+      const loginTabBtn = document.getElementById("showLoginTabBtn");
+      const regTabBtn = document.getElementById("showRegisterTabBtn");
+      const feedbackBox = document.getElementById("authFeedbackBox");
+
+      function switchTab(mode) {
+        feedbackBox.classList.add("d-none");
+        if (mode === "login") {
+          loginForm.classList.remove("d-none");
+          registerForm.classList.add("d-none");
+          loginTabBtn.className = "btn btn-greevo flex-grow-1";
+          regTabBtn.className = "btn btn-greevo-outline flex-grow-1";
+        } else {
+          registerForm.classList.remove("d-none");
+          loginForm.classList.add("d-none");
+          regTabBtn.className = "btn btn-greevo flex-grow-1";
+          loginTabBtn.className = "btn btn-greevo-outline flex-grow-1";
+        }
+      }
+
+      loginTabBtn.addEventListener("click", () => switchTab("login"));
+      regTabBtn.addEventListener("click", () => switchTab("register"));
+
+      // Show/Hide Password
+      document.querySelectorAll("[data-toggle-pwd]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.dataset.togglePwd);
+          const icon = btn.querySelector("i");
+          if (!input) return;
+          if (input.type === "password") {
+            input.type = "text";
+            icon.className = "bi bi-eye-slash";
+          } else {
+            input.type = "password";
+            icon.className = "bi bi-eye";
+          }
+        });
+      });
+
+      function showAuthSuccess(msg) {
+        feedbackBox.className = "alert alert-success";
+        feedbackBox.innerHTML = `${msg} <a href="dashboard.html" class="fw-bold text-decoration-underline ms-1">Go to Dashboard</a>`;
+      }
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        loginForm.classList.add("was-validated");
+        if (!loginForm.checkValidity()) return;
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const existing = window.GreevoApp.getUser();
+        const inferredName = existing.email === email && existing.name
+          ? existing.name
+          : email.split("@")[0].replace(/[._]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+        window.GreevoApp.saveUser({ email, name: inferredName, loggedIn: true });
+        showAuthSuccess("Demo sign-in successful!");
+        window.GreevoApp.showToast(`Welcome back, ${inferredName}!`, "success");
+      });
+
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pwd = document.getElementById("regPassword").value;
+        const cpwd = document.getElementById("regConfirmPassword");
+        if (cpwd.value !== pwd) {
+          cpwd.setCustomValidity("Mismatch");
+        } else {
+          cpwd.setCustomValidity("");
+        }
+
+        registerForm.classList.add("was-validated");
+        if (!registerForm.checkValidity()) return;
+
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        window.GreevoApp.saveUser({ name, email, loggedIn: true });
+        showAuthSuccess("Demo account created!");
+        window.GreevoApp.showToast(`Account created for ${name} (Demo).`, "success");
+      });
+
+      // Forgot Password
+      const forgotForm = document.getElementById("forgotPwdForm");
+      forgotForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        forgotForm.classList.add("was-validated");
+        if (!forgotForm.checkValidity()) return;
+        const email = document.getElementById("forgotEmailInput").value.trim();
+        const modalEl = document.getElementById("forgotPwdModal");
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        if (modal) modal.hide();
+        forgotForm.reset();
+        forgotForm.classList.remove("was-validated");
+        window.GreevoApp.showToast(`Demo reset instructions simulated for ${email}.`, "info");
+      });
+    });
+  </script>
+</body>
+</html>

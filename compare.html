@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Products – GREEVO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header id="site-header"></header>
+
+  <main class="flex-grow-1">
+    <section class="page-banner">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Compare Products</li>
+          </ol>
+        </nav>
+        <h1 class="display-6 fw-bold mb-1">Compare Products Side by Side</h1>
+        <p class="mb-0 text-white-50">Evaluate price, material composition, key features, sustainability score, and illustrative carbon footprint side by side.</p>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="demo-notice mb-4 small d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div>
+            <i class="bi bi-info-circle-fill me-1 text-greevo-primary"></i>
+            <strong>Illustrative Demo Values:</strong> Sustainability scores and estimated CO₂e footprints are sample demonstration figures to showcase green comparison.
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="filter-pill-btn py-1 px-3 small" data-preset="cl-01,cl-02,cl-03">Preset: Clothing</button>
+            <button type="button" class="filter-pill-btn py-1 px-3 small" data-preset="bg-01,bg-03,bg-04">Preset: Eco Bags</button>
+            <button type="button" class="filter-pill-btn py-1 px-3 small" data-preset="hk-01,hk-02,hk-04">Preset: Kitchen</button>
+          </div>
+        </div>
+
+        <!-- Product Selectors -->
+        <div class="greevo-card p-4 mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label for="compareSelect1" class="form-label small fw-bold">Product 1</label>
+              <select id="compareSelect1" class="form-select"></select>
+            </div>
+            <div class="col-md-4">
+              <label for="compareSelect2" class="form-label small fw-bold">Product 2</label>
+              <select id="compareSelect2" class="form-select"></select>
+            </div>
+            <div class="col-md-4">
+              <label for="compareSelect3" class="form-label small fw-bold">Product 3 (Optional)</label>
+              <select id="compareSelect3" class="form-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Winner Summary Banner -->
+        <div id="compareSummaryBanner" class="mb-4"></div>
+
+        <!-- Comparison Table -->
+        <div class="greevo-card p-3 p-md-4">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0" id="compareTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const products = window.GreevoApp.getProducts();
+      const s1 = document.getElementById("compareSelect1");
+      const s2 = document.getElementById("compareSelect2");
+      const s3 = document.getElementById("compareSelect3");
+      const table = document.getElementById("compareTable");
+      const summary = document.getElementById("compareSummaryBanner");
+
+      function fillSelect(sel, includeNone = false) {
+        let opts = includeNone ? `<option value="">-- None --</option>` : "";
+        opts += products
+          .map((p) => `<option value="${p.id}">${p.name}</option>`)
+          .join("");
+        sel.innerHTML = opts;
+      }
+
+      fillSelect(s1, false);
+      fillSelect(s2, false);
+      fillSelect(s3, true);
+
+      const params = new URLSearchParams(window.location.search);
+      const p1Param = params.get("p1");
+      s1.value = window.GreevoApp.getProductById(p1Param) ? p1Param : "cl-01";
+      s2.value = params.get("p2") && window.GreevoApp.getProductById(params.get("p2"))
+        ? params.get("p2")
+        : (s1.value === "cl-02" ? "cl-03" : "cl-02");
+      s3.value = "bg-01";
+
+      function renderComparison() {
+        const selected = [s1.value, s2.value, s3.value]
+          .filter(Boolean)
+          .map((id) => window.GreevoApp.getProductById(id))
+          .filter(Boolean);
+
+        if (selected.length < 2) {
+          table.innerHTML = `<tbody><tr><td class="p-4 text-center">Please select at least 2 products to compare.</td></tr></tbody>`;
+          summary.innerHTML = "";
+          return;
+        }
+
+        const bestScore = Math.max(...selected.map((p) => p.sustainabilityScore));
+        const topEcoCandidates = selected.filter((p) => p.sustainabilityScore === bestScore);
+        const minCarbonAmongTop = Math.min(...topEcoCandidates.map((p) => p.carbonValue));
+        const greenerProduct = topEcoCandidates.find((p) => p.carbonValue === minCarbonAmongTop);
+        const lowestPrice = Math.min(...selected.map((p) => p.price));
+
+        summary.innerHTML = `
+          <div class="alert alert-success d-flex flex-wrap align-items-center justify-content-between gap-2 mb-0 border-success rounded-4">
+            <div>
+              <i class="bi bi-award-fill me-2"></i>
+              <strong>Greener Option Highlighted (Demo):</strong>
+              <span class="fw-bold">${greenerProduct.name}</span> leads with an illustrative Eco Score of <strong>${greenerProduct.sustainabilityScore}/100</strong> and estimated footprint of <strong>${greenerProduct.carbonFootprint}</strong>.
+            </div>
+            <a href="product-details.html?id=${greenerProduct.id}" class="btn btn-sm btn-greevo">Inspect Greener Pick</a>
+          </div>
+        `;
+
+        const colHeader = selected
+          .map((p) => {
+            const isWinner = p.id === greenerProduct.id;
+            return `
+              <th class="text-center p-3 ${isWinner ? "compare-winner-col" : ""}" style="min-width: 225px;">
+                ${isWinner ? `<span class="badge bg-success rounded-pill mb-2 px-3"><i class="bi bi-leaf-fill me-1"></i>Greener Option (Demo)</span>` : `<span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill mb-2 px-3">${p.category}</span>`}
+                <div class="mb-2">
+                  <img src="${p.image}" alt="${p.name}" onerror="greevoImgFallback(this, '${p.category}')" class="rounded-3" style="width: 160px; height: 115px; object-fit: cover;">
+                </div>
+                <a href="product-details.html?id=${p.id}" class="d-block fw-bold">${p.name}</a>
+              </th>
+            `;
+          })
+          .join("");
+
+        function row(label, fn) {
+          return `
+            <tr>
+              <th class="text-muted-greevo small text-uppercase" style="width: 190px;">${label}</th>
+              ${selected
+                .map((p) => `<td class="text-center p-3 ${p.id === greenerProduct.id ? "compare-winner-col" : ""}">${fn(p)}</td>`)
+                .join("")}
+            </tr>
+          `;
+        }
+
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th class="p-3">Comparison Metric</th>
+              ${colHeader}
+            </tr>
+          </thead>
+          <tbody>
+            ${row("Price (₹)", (p) => `
+              <span class="fs-5 fw-bold text-greevo-primary">${window.GreevoApp.formatINR(p.price)}</span>
+              ${p.price === lowestPrice ? `<div class="small text-success fw-semibold"><i class="bi bi-tag-fill me-1"></i>Lowest Price</div>` : ""}
+            `)}
+            ${row("Category", (p) => `${p.category} <div class="small text-muted-greevo">${p.subCategory}</div>`)}
+            ${row("Material", (p) => `<span class="small">${p.material}</span>`)}
+            ${row("Sustainability Score (Demo)", (p) => `
+              <div class="fw-bold mb-1">${p.sustainabilityScore} / 100</div>
+              <div class="eco-progress mx-auto" style="max-width: 170px;">
+                <div class="eco-progress-bar" style="width: ${p.sustainabilityScore}%"></div>
+              </div>
+            `)}
+            ${row("Est. Carbon Footprint (Illustrative)", (p) => `
+              <span class="fw-bold">${p.carbonFootprint}</span>
+              <div class="small text-muted-greevo">vs ${p.conventionalCarbon} conv.</div>
+            `)}
+            ${row("Product Features", (p) => `
+              <ul class="list-unstyled text-start small mb-0 d-flex flex-column gap-1">
+                ${(p.features || []).slice(0, 3).map((f) => `<li><i class="bi bi-check2 text-success me-1"></i>${f}</li>`).join("")}
+              </ul>
+            `)}
+            ${row("Sample Rating", (p) => `<i class="bi bi-star-fill text-warning me-1"></i><strong>${p.rating}</strong> (${p.reviews})`)}
+            ${row("Actions", (p) => `
+              <div class="d-flex justify-content-center gap-2">
+                <button type="button" class="btn btn-sm btn-greevo" data-add-cart="${p.id}">Add to Cart</button>
+                <button type="button" class="btn btn-sm btn-greevo-outline px-2" data-wishlist-id="${p.id}" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+              </div>
+            `)}
+          </tbody>
+        `;
+
+        window.GreevoApp.syncWishlistButtons();
+      }
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ids = btn.dataset.preset.split(",");
+          s1.value = ids[0] || "cl-01";
+          s2.value = ids[1] || "cl-02";
+          s3.value = ids[2] || "";
+          renderComparison();
+        });
+      });
+
+      [s1, s2, s3].forEach((sel) => sel.addEventListener("change", renderComparison));
+      renderComparison();
+    });
+  </script>
+</body>
+</html>

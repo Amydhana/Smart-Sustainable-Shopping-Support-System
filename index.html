@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GREEVO – Shop Smart. Choose Green.</title>
+  <meta name="description" content="GREEVO is an AI-powered sustainable shopping support platform featuring eco-friendly clothing, bags, and home & kitchen essentials.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header id="site-header"></header>
+
+  <main class="flex-grow-1">
+    <!-- Editorial Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6">
+            <span class="eyebrow-badge mb-3">
+              <i class="bi bi-stars"></i> GREEVO • Shop Smart. Choose Green.
+            </span>
+            <h1 class="hero-title mb-3">Make Every Purchase a Greener Choice.</h1>
+            <p class="hero-subtitle mb-4">
+              Discover thoughtfully selected products and shop smarter with sustainability in mind.
+            </p>
+
+            <!-- Integrated Search Bar -->
+            <form id="heroSearchForm" class="hero-search-box d-flex align-items-center gap-2 mb-4" role="search">
+              <i class="bi bi-search text-greevo-primary ms-2"></i>
+              <input type="search" id="heroSearchInput" class="form-control" placeholder="Search organic cotton, jute bags, bamboo jars..." aria-label="Search sustainable products">
+              <button type="submit" class="btn btn-greevo px-4 text-nowrap">Search</button>
+            </form>
+
+            <div class="d-flex flex-wrap gap-3 align-items-center mb-4">
+              <a href="shop.html" class="btn btn-greevo btn-lg px-4">
+                <i class="bi bi-bag-heart me-2"></i>Explore Collection
+              </a>
+              <a href="recommendations.html" class="btn btn-greevo-outline btn-lg px-4">
+                <i class="bi bi-stars me-2"></i>Discover Smart Picks
+              </a>
+            </div>
+
+            <div class="row g-3 pt-2">
+              <div class="col-4">
+                <div class="hero-stat-pill">
+                  <div class="fw-bold fs-4 text-greevo-primary">18</div>
+                  <div class="small text-muted-greevo">Eco Essentials</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="hero-stat-pill">
+                  <div class="fw-bold fs-4 text-greevo-primary">84–96</div>
+                  <div class="small text-muted-greevo">Demo Eco Score</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="hero-stat-pill">
+                  <div class="fw-bold fs-4 text-greevo-primary">100%</div>
+                  <div class="small text-muted-greevo">Plastic-Free Focus</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-visual-card">
+              <img src="images/hero-eco.jpg" alt="Curated sustainable lifestyle flat-lay with linen shirt, natural jute tote, and bamboo kitchen jars" onerror="greevoImgFallback(this, 'GREEVO Eco Collection')">
+              <div class="hero-floating-badge d-flex align-items-center justify-content-between gap-3">
+                <div>
+                  <div class="small fw-bold text-greevo-primary text-uppercase">Illustrative Impact Preview</div>
+                  <div class="fw-bold">Compare Eco Scores &amp; Carbon Footprints</div>
+                </div>
+                <a href="compare.html" class="btn btn-sm btn-greevo text-nowrap">Compare</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Categories -->
+    <section class="py-5">
+      <div class="container py-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+          <div>
+            <span class="eyebrow-badge mb-2">Shop by Department</span>
+            <h2 class="section-heading mb-1">Curated Sustainable Categories</h2>
+            <p class="text-muted-greevo small mb-0">Thoughtful materials across wardrobe, everyday carry, and zero-waste living.</p>
+          </div>
+          <a href="shop.html" class="btn btn-greevo-outline btn-sm">View Full Catalog <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <a href="clothing.html" class="category-card">
+              <img src="images/cat-clothing.jpg" alt="Sustainable organic cotton and hemp clothing" onerror="greevoImgFallback(this, 'Clothing')">
+              <div class="category-card-overlay">
+                <span class="badge bg-light text-dark align-self-start mb-2 rounded-pill px-3">6 Products</span>
+                <h3 class="h4 fw-bold mb-1">Clothing</h3>
+                <p class="small mb-2 text-white-50">GOTS organic cotton, hemp linen, Tencel™ &amp; recycled denim</p>
+                <span class="small fw-semibold text-white">Explore Clothing <i class="bi bi-arrow-right ms-1"></i></span>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="bags.html" class="category-card">
+              <img src="images/cat-bags.jpg" alt="Natural jute totes and organic canvas backpacks" onerror="greevoImgFallback(this, 'Bags')">
+              <div class="category-card-overlay">
+                <span class="badge bg-light text-dark align-self-start mb-2 rounded-pill px-3">6 Products</span>
+                <h3 class="h4 fw-bold mb-1">Bags</h3>
+                <p class="small mb-2 text-white-50">Handwoven jute totes, rPET shopping bags, backpacks &amp; cork handbags</p>
+                <span class="small fw-semibold text-white">Explore Bags <i class="bi bi-arrow-right ms-1"></i></span>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="home-kitchen.html" class="category-card">
+              <img src="images/cat-home.jpg" alt="Bamboo cutting boards, glass pantry jars, and seagrass baskets" onerror="greevoImgFallback(this, 'Home & Kitchen')">
+              <div class="category-card-overlay">
+                <span class="badge bg-light text-dark align-self-start mb-2 rounded-pill px-3">6 Products</span>
+                <h3 class="h4 fw-bold mb-1">Home &amp; Kitchen</h3>
+                <p class="small mb-2 text-white-50">Moso bamboo boards, beeswax wraps &amp; plastic-free storage</p>
+                <span class="small fw-semibold text-white">Explore Home &amp; Kitchen <i class="bi bi-arrow-right ms-1"></i></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Sustainable Products -->
+    <section class="py-5 section-cream">
+      <div class="container py-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+          <div>
+            <span class="eyebrow-badge mb-2"><i class="bi bi-graph-up-arrow"></i> Trending Now</span>
+            <h2 class="section-heading mb-1">Trending Sustainable Products</h2>
+            <p class="text-muted-greevo mb-0 small">Popular low-impact picks with illustrative sustainability scores.</p>
+          </div>
+          <a href="shop.html" class="btn btn-greevo btn-sm">Explore All 18 Products</a>
+        </div>
+        <div class="row g-4" id="trendingProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- AI-Powered Recommendation Banner -->
+    <section class="py-5">
+      <div class="container">
+        <div class="ai-feature-banner p-4 p-lg-5">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <span class="badge bg-light text-dark rounded-pill px-3 py-2 mb-3">
+                <i class="bi bi-robot me-1 text-success"></i> Smart Shopping Assistant (Frontend Demo)
+              </span>
+              <h2 class="display-6 text-white fw-bold mb-3">Not Sure Which Eco Swap Fits Your Budget?</h2>
+              <p class="text-white-50 mb-4">
+                Use our interactive GREEVO Smart Picks interface to match your preferred category, budget in ₹, and sustainability priority—complete with illustrative score charts and greener alternative swaps.
+              </p>
+              <div class="d-flex flex-wrap gap-3">
+                <a href="recommendations.html" class="btn btn-light text-dark fw-bold rounded-pill px-4 py-2">
+                  <i class="bi bi-stars me-1 text-success"></i>Discover Smart Picks
+                </a>
+                <a href="compare.html" class="btn btn-outline-light rounded-pill px-4 py-2">
+                  <i class="bi bi-arrow-left-right me-1"></i>Compare Side by Side
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="p-4 rounded-4 bg-white bg-opacity-10 border border-light border-opacity-25">
+                <div class="small text-uppercase fw-bold mb-3" style="color: #CFE6C2;">Demo AI Match Highlights</div>
+                <div class="d-flex justify-content-between py-2 border-bottom border-light border-opacity-25 small">
+                  <span>Budget-Aligned Filtering</span>
+                  <strong>₹399 – ₹2,699</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom border-light border-opacity-25 small">
+                  <span>Visual Eco Comparison</span>
+                  <strong>Chart.js Powered</strong>
+                </div>
+                <div class="d-flex justify-content-between pt-2 small">
+                  <span>Demo Transparency</span>
+                  <strong>Rule-Based Simulation</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="py-5 section-cream">
+      <div class="container py-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+          <div>
+            <span class="eyebrow-badge mb-2"><i class="bi bi-award"></i> Community Favorites</span>
+            <h2 class="section-heading mb-1">Best Sellers</h2>
+            <p class="text-muted-greevo mb-0 small">Most-reviewed eco-friendly swaps across our sample storefront.</p>
+          </div>
+          <a href="shop.html" class="btn btn-greevo-outline btn-sm">Shop Best Sellers</a>
+        </div>
+        <div class="row g-4" id="bestSellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Sustainability Impact Section -->
+    <section class="py-5">
+      <div class="container py-2">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+          <span class="eyebrow-badge mb-2">Sustainability Impact (Illustrative Demo)</span>
+          <h2 class="section-heading mb-2">Built Around Clarity, Not Greenwashing</h2>
+          <p class="text-muted-greevo mb-0">Every metric below is transparently labelled as an illustrative sample value to demonstrate how conscious swaps reduce everyday waste.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="greevo-card p-4 h-100 text-center">
+              <div class="brand-mark mx-auto mb-3"><i class="bi bi-cloud-check-fill"></i></div>
+              <div class="fs-2 fw-bold text-greevo-primary">~68%</div>
+              <h3 class="h6 fw-bold mt-1">Est. Carbon Reduction</h3>
+              <p class="small text-muted-greevo mb-0">Illustrative average CO₂e savings compared to conventional equivalents.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="greevo-card p-4 h-100 text-center">
+              <div class="brand-mark mx-auto mb-3"><i class="bi bi-recycle"></i></div>
+              <div class="fs-2 fw-bold text-greevo-primary">12+</div>
+              <h3 class="h6 fw-bold mt-1">PET Bottles Diverted</h3>
+              <p class="small text-muted-greevo mb-0">Illustrative plastic diversion per rPET reusable shopping bag set.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="greevo-card p-4 h-100 text-center">
+              <div class="brand-mark mx-auto mb-3"><i class="bi bi-shield-check"></i></div>
+              <div class="fs-2 fw-bold text-greevo-primary">90.4</div>
+              <h3 class="h6 fw-bold mt-1">Avg. Catalog Eco Score</h3>
+              <p class="small text-muted-greevo mb-0">Demonstrating material circularity, biodegradability, and longevity.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="greevo-card p-4 h-100 text-center">
+              <div class="brand-mark mx-auto mb-3"><i class="bi bi-box2-heart"></i></div>
+              <div class="fs-2 fw-bold text-greevo-primary">Zero</div>
+              <h3 class="h6 fw-bold mt-1">Virgin Plastic Wraps</h3>
+              <p class="small text-muted-greevo mb-0">Focusing on kraft paper, natural jute, bamboo, and reusable vessels.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How GREEVO Works -->
+    <section class="py-5 section-sage">
+      <div class="container py-2">
+        <div class="text-center mb-5">
+          <span class="eyebrow-badge mb-2">Simple Workflow</span>
+          <h2 class="section-heading">How GREEVO Works</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="greevo-card p-4 h-100">
+              <span class="badge rounded-pill bg-success px-3 py-2 mb-3">01 • Discover</span>
+              <h3 class="h5 fw-bold">Browse or Set Preferences</h3>
+              <p class="small text-muted-greevo mb-0">Search across Clothing, Bags, and Home &amp; Kitchen or enter your budget and eco focus on the <a href="recommendations.html" class="fw-semibold">AI Recommendations</a> dashboard.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="greevo-card p-4 h-100">
+              <span class="badge rounded-pill bg-success px-3 py-2 mb-3">02 • Compare</span>
+              <h3 class="h5 fw-bold">Evaluate Real Trade-Offs</h3>
+              <p class="small text-muted-greevo mb-0">Compare price in ₹, natural materials, features, and illustrative CO₂e impact side by side on the <a href="compare.html" class="fw-semibold">Compare</a> page.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="greevo-card p-4 h-100">
+              <span class="badge rounded-pill bg-success px-3 py-2 mb-3">03 • Choose Green</span>
+              <h3 class="h5 fw-bold">Save &amp; Track Locally</h3>
+              <p class="small text-muted-greevo mb-0">Add items to your Cart or Wishlist, place demo orders, and review your activity anytime in your <a href="dashboard.html" class="fw-semibold">Dashboard</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials (Sample Content) -->
+    <section class="py-5">
+      <div class="container py-2">
+        <div class="text-center mb-5">
+          <span class="eyebrow-badge mb-2">Sample Community Voices</span>
+          <h2 class="section-heading">Loved by Conscious Shoppers</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="greevo-card p-4 h-100 d-flex flex-column">
+              <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="small flex-grow-1 mb-3">"Comparing the Hemp Resort Shirt against conventional fabrics made choosing the greener option effortless. The material details feel genuinely helpful."</p>
+              <div class="d-flex align-items-center gap-2 pt-2 border-top">
+                <span class="brand-mark" style="width:34px;height:34px;font-size:.8rem;border-radius:50%;">AV</span>
+                <div>
+                  <div class="fw-bold small">Ananya Verma</div>
+                  <div class="small text-muted-greevo">Bengaluru • Sample Review</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="greevo-card p-4 h-100 d-flex flex-column">
+              <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="small flex-grow-1 mb-3">"The Golden Jute Market Tote and Beeswax Food Wraps helped our kitchen eliminate single-use plastic bags and cling film completely."</p>
+              <div class="d-flex align-items-center gap-2 pt-2 border-top">
+                <span class="brand-mark" style="width:34px;height:34px;font-size:.8rem;border-radius:50%;">RK</span>
+                <div>
+                  <div class="fw-bold small">Rohan Kulkarni</div>
+                  <div class="small text-muted-greevo">Pune • Sample Review</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="greevo-card p-4 h-100 d-flex flex-column">
+              <div class="text-warning mb-3"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+              <p class="small flex-grow-1 mb-3">"I used the Smart Picks demo with a ₹1,500 budget and immediately found bamboo storage and dish-care essentials tailored to zero waste."</p>
+              <div class="d-flex align-items-center gap-2 pt-2 border-top">
+                <span class="brand-mark" style="width:34px;height:34px;font-size:.8rem;border-radius:50%;">MN</span>
+                <div>
+                  <div class="fw-bold small">Meera Nair</div>
+                  <div class="small text-muted-greevo">Kochi • Sample Review</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-5 section-cream border-top">
+      <div class="container">
+        <div class="greevo-card p-4 p-md-5 text-center">
+          <span class="eyebrow-badge mb-2">Green Dispatch</span>
+          <h2 class="section-heading mb-2">Join the Sustainable Shopping Movement</h2>
+          <p class="text-muted-greevo mb-4 mx-auto" style="max-width: 540px;">Receive curated eco-friendly swap ideas and mindful living notes (frontend demo subscription stored locally).</p>
+          <form id="homeNewsletterForm" class="row g-2 justify-content-center mx-auto" style="max-width: 540px;" novalidate>
+            <div class="col-sm-8">
+              <input type="email" class="form-control form-control-lg rounded-pill px-4" placeholder="Enter your email address" aria-label="Email address for newsletter" required>
+            </div>
+            <div class="col-sm-4 d-grid">
+              <button type="submit" class="btn btn-greevo btn-lg">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const heroForm = document.getElementById("heroSearchForm");
+      if (heroForm) {
+        heroForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const q = (document.getElementById("heroSearchInput").value || "").trim();
+          window.location.href = q ? `shop.html?q=${encodeURIComponent(q)}` : "shop.html";
+        });
+      }
+
+      const products = window.GreevoApp.getProducts();
+
+      // Trending 4 picks
+      const trendingIds = ["cl-02", "bg-04", "hk-01", "cl-01"];
+      const trendingGrid = document.getElementById("trendingProductsGrid");
+      if (trendingGrid) {
+        const picks = trendingIds.map((id) => window.GreevoApp.getProductById(id)).filter(Boolean);
+        trendingGrid.innerHTML = picks
+          .map((p) => window.GreevoApp.renderProductCard(p, "col-sm-6 col-lg-3", "Trending"))
+          .join("");
+      }
+
+      // Best Sellers 4 picks (sorted by sample review count)
+      const bestGrid = document.getElementById("bestSellersGrid");
+      if (bestGrid) {
+        const bestSellers = [...products].sort((a, b) => b.reviews - a.reviews).slice(0, 4);
+        bestGrid.innerHTML = bestSellers
+          .map((p) => window.GreevoApp.renderProductCard(p, "col-sm-6 col-lg-3", "Best Seller"))
+          .join("");
+      }
+
+      window.GreevoApp.syncWishlistButtons();
+
+      const nl = document.getElementById("homeNewsletterForm");
+      if (nl) nl.addEventListener("submit", window.GreevoApp.handleNewsletterSubmit);
+    });
+  </script>
+</body>
+</html>

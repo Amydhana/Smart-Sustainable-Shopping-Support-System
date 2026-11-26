@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7F9F2"/><stop offset="100%" stop-color="#E1EBD9"/></linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="300" cy="382" rx="185" ry="17" fill="#164B35" opacity="0.12"/>
+  <!-- Folded Organic Waffle Towels -->
+  <rect x="135" y="245" width="210" height="58" rx="12" fill="#EFECE2" stroke="#D7D2C3" stroke-width="2"/>
+  <rect x="145" y="192" width="195" height="58" rx="12" fill="#86A889"/>
+  <!-- Amber Soy Candle -->
+  <rect x="370" y="210" width="100" height="135" rx="16" fill="#9E622B"/>
+  <rect x="378" y="200" width="84" height="16" rx="6" fill="#F2EAD5"/>
+  <line x1="420" y1="200" x2="420" y2="180" stroke="#3B2B1E" stroke-width="3"/>
+  <path d="M420 150 Q432 168 420 180 Q408 168 420 150 Z" fill="#F4B942"/>
+  <rect x="386" y="248" width="68" height="56" rx="8" fill="#F7F9F2" opacity="0.92"/>
+</svg>

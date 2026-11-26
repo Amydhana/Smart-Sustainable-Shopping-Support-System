@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile &amp; Preferences – GREEVO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header id="site-header"></header>
+
+  <main class="flex-grow-1 py-5">
+    <div class="container">
+      <div class="demo-notice mb-4 small">
+        <i class="bi bi-info-circle-fill me-1 text-success"></i>
+        <strong>Frontend Demo Profile:</strong> Changes you save here are persisted in your browser's <code>localStorage</code> and personalize your dashboard experience.
+      </div>
+
+      <div class="row g-4">
+        <!-- Profile Summary Card -->
+        <div class="col-lg-4">
+          <div class="greevo-card p-4 text-center">
+            <div class="brand-mark mx-auto mb-3" style="width: 72px; height: 72px; font-size: 1.75rem; border-radius: 50%;" id="profileInitials">AS</div>
+            <h1 class="h4 fw-bold mb-1" id="profileDisplayName"></h1>
+            <p class="small text-muted-greevo mb-2" id="profileDisplayEmail"></p>
+            <p class="small text-muted-greevo mb-3"><i class="bi bi-geo-alt me-1 text-success"></i><span id="profileDisplayCity"></span></p>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="profilePrefBadges"></div>
+            <div class="d-grid gap-2">
+              <a href="dashboard.html" class="btn btn-greevo-outline btn-sm">Back to Dashboard</a>
+              <button type="button" class="btn btn-outline-danger btn-sm" id="resetProfileBtn">Reset Demo Profile</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Profile & Shopping Preferences -->
+        <div class="col-lg-8">
+          <form id="profileForm" class="greevo-card p-4 p-lg-5" novalidate>
+            <h2 class="h4 fw-bold mb-4">Edit Profile &amp; Shopping Preferences</h2>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="profName" class="form-label small fw-bold">Full Name</label>
+                <input type="text" class="form-control" id="profName" minlength="2" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="profEmail" class="form-label small fw-bold">Email Address</label>
+                <input type="email" class="form-control" id="profEmail" required>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="profPhone" class="form-label small fw-bold">Phone Number</label>
+                <input type="tel" class="form-control" id="profPhone" required>
+                <div class="invalid-feedback">Please enter a contact number.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="profCity" class="form-label small fw-bold">City / Location</label>
+                <input type="text" class="form-control" id="profCity" required>
+                <div class="invalid-feedback">Please enter your city.</div>
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <h3 class="h5 fw-bold mb-3">Sustainable Shopping Preferences</h3>
+            <div class="mb-3">
+              <label class="form-label small fw-bold d-block">Preferred Categories</label>
+              <div class="d-flex flex-wrap gap-3">
+                <div class="form-check">
+                  <input class="form-check-input prof-cat-check" type="checkbox" value="Clothing" id="catCheckClothing">
+                  <label class="form-check-label" for="catCheckClothing">Clothing</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input prof-cat-check" type="checkbox" value="Bags" id="catCheckBags">
+                  <label class="form-check-label" for="catCheckBags">Bags</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input prof-cat-check" type="checkbox" value="Home & Kitchen" id="catCheckHome">
+                  <label class="form-check-label" for="catCheckHome">Home &amp; Kitchen</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="profBudget" class="form-label small fw-bold">Budget Preference (₹)</label>
+                <select id="profBudget" class="form-select">
+                  <option value="1000">Up to ₹1,000</option>
+                  <option value="1500">Up to ₹1,500</option>
+                  <option value="2500">Up to ₹2,500</option>
+                  <option value="3500">Up to ₹3,500</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="profEcoPriority" class="form-label small fw-bold">Sustainability Priority</label>
+                <select id="profEcoPriority" class="form-select">
+                  <option value="high">High (90+ Eco Score Priority)</option>
+                  <option value="balanced">Balanced (Price &amp; Eco Mix)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="submit" class="btn btn-greevo px-4">
+                <i class="bi bi-check2-circle me-1"></i>Save Changes
+              </button>
+              <a href="dashboard.html" class="btn btn-greevo-outline">View Dashboard</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("profileForm");
+
+      function populateUI() {
+        const u = window.GreevoApp.getUser();
+        const initials = (u.name || "G")
+          .split(" ")
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((w) => w[0].toUpperCase())
+          .join("");
+
+        document.getElementById("profileInitials").textContent = initials || "G";
+        document.getElementById("profileDisplayName").textContent = u.name;
+        document.getElementById("profileDisplayEmail").textContent = u.email;
+        document.getElementById("profileDisplayCity").textContent = u.city || "India";
+
+        const badges = (u.preferredCategories || [])
+          .map((c) => `<span class="badge bg-success-subtle text-success-emphasis">${c}</span>`)
+          .join("");
+        document.getElementById("profilePrefBadges").innerHTML = badges || `<span class="badge bg-secondary-subtle text-secondary-emphasis">All Categories</span>`;
+
+        document.getElementById("profName").value = u.name || "";
+        document.getElementById("profEmail").value = u.email || "";
+        document.getElementById("profPhone").value = u.phone || "";
+        document.getElementById("profCity").value = u.city || "";
+        document.getElementById("profBudget").value = String(u.budgetMax || 2500);
+        document.getElementById("profEcoPriority").value = u.ecoPriority || "high";
+
+        document.querySelectorAll(".prof-cat-check").forEach((cb) => {
+          cb.checked = (u.preferredCategories || []).includes(cb.value);
+        });
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        form.classList.add("was-validated");
+        if (!form.checkValidity()) return;
+
+        const selectedCats = Array.from(document.querySelectorAll(".prof-cat-check:checked")).map((c) => c.value);
+        window.GreevoApp.saveUser({
+          name: document.getElementById("profName").value.trim(),
+          email: document.getElementById("profEmail").value.trim(),
+          phone: document.getElementById("profPhone").value.trim(),
+          city: document.getElementById("profCity").value.trim(),
+          preferredCategories: selectedCats,
+          budgetMax: parseInt(document.getElementById("profBudget").value, 10) || 2500,
+          ecoPriority: document.getElementById("profEcoPriority").value
+        });
+
+        populateUI();
+        window.GreevoApp.showToast("Profile & shopping preferences saved to localStorage!", "success");
+      });
+
+      document.getElementById("resetProfileBtn").addEventListener("click", () => {
+        localStorage.removeItem(window.GreevoApp.STORAGE_KEYS.USER);
+        populateUI();
+        window.GreevoApp.showToast("Demo profile reset to defaults.", "info");
+      });
+
+      populateUI();
+    });
+  </script>
+</body>
+</html>

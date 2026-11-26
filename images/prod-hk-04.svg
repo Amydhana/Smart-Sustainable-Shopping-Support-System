@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7F9F2"/><stop offset="100%" stop-color="#E7EBD9"/></linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="300" cy="385" rx="170" ry="16" fill="#164B35" opacity="0.12"/>
+  <!-- Long Bamboo Brush -->
+  <g transform="rotate(-24 260 220)">
+    <rect x="235" y="85" width="28" height="230" rx="14" fill="#D5AE74"/>
+    <ellipse cx="249" cy="315" rx="46" ry="30" fill="#B88B52"/>
+    <path d="M205 322 Q249 362 293 322 L285 352 Q249 375 213 352 Z" fill="#8C6239"/>
+  </g>
+  <!-- Coconut Scrub Pads -->
+  <rect x="335" y="240" width="120" height="80" rx="22" fill="#9E6F43"/>
+  <rect x="355" y="275" width="120" height="80" rx="22" fill="#B78655" stroke="#8A5E35" stroke-width="2"/>
+  <!-- Replacement Head -->
+  <circle cx="175" cy="310" r="38" fill="#C99E67"/>
+  <circle cx="175" cy="310" r="24" fill="#8C6239" opacity="0.65"/>
+</svg>

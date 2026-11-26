@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7F9F2"/><stop offset="100%" stop-color="#E5ECE0"/></linearGradient>
+    <linearGradient id="knit" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#75947B"/><stop offset="100%" stop-color="#537259"/></linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="300" cy="390" rx="135" ry="16" fill="#164B35" opacity="0.12"/>
+  <path d="M235 88 L272 82 L300 145 L328 82 L365 88 L430 185 L402 365 L368 360 L372 205 L365 365 L235 365 L228 205 L232 360 L198 365 L170 185 Z" fill="url(#knit)"/>
+  <line x1="300" y1="145" x2="300" y2="365" stroke="#1E2B22" stroke-width="2.5" opacity="0.45"/>
+  <circle cx="300" cy="175" r="5" fill="#EDE6D3"/>
+  <circle cx="300" cy="215" r="5" fill="#EDE6D3"/>
+  <circle cx="300" cy="255" r="5" fill="#EDE6D3"/>
+  <circle cx="300" cy="295" r="5" fill="#EDE6D3"/>
+  <rect x="248" y="275" width="38" height="45" rx="6" fill="#46634C" opacity="0.5"/>
+  <rect x="314" y="275" width="38" height="45" rx="6" fill="#46634C" opacity="0.5"/>
+</svg>
